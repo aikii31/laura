@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FERRETOCA | Producto</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-row">
+      <div class="brand">
+        <span class="brand-mark">◆</span>
+        <h1>FERRETOCA</h1>
+      </div>
+      <a class="admin-link" href="index.html">Volver al Catálogo</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="loading" class="panel" aria-live="polite">Cargando producto...</section>
+
+    <section id="productoSection" class="panel" style="display:none;">
+      <div class="panel-head" style="gap:16px; align-items:flex-start;">
+        <div>
+          <h2 id="prodNombre" style="margin:0 0 6px;">&nbsp;</h2>
+          <div id="prodCodigo" class="card-code" style="font-size:1rem;">&nbsp;</div>
+          <div id="prodCategoria" class="card-cat" style="margin-top:8px;">&nbsp;</div>
+          <div id="prodPrecio" class="price" style="margin-top:10px;">&nbsp;</div>
+        </div>
+        <div id="prodStockTag" class="avail" style="position:static;">&nbsp;</div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="detail-grid">
+        <div>
+          <h3 class="detail-title">Agregar imagen de portada</h3>
+          <div id="coverWrap" class="cover-wrap">
+            <img id="coverImg" alt="Portada" />
+          </div>
+        </div>
+
+        <div>
+          <h3 class="detail-title">Agregar imagenes de la descripcion</h3>
+          <div id="descGallery" class="gallery"></div>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <h3 class="detail-title" style="margin-bottom:12px;">Preguntar sobre este repuesto</h3>
+      <form id="questionForm" class="form" style="margin-top:0;">
+        <div class="form-grid" style="grid-template-columns: repeat(2, minmax(0,1fr));">
+          <div class="field">
+            <label for="qNombre">Tu nombre</label>
+            <input id="qNombre" type="text" maxlength="120" required placeholder="Ej: Juan" />
+          </div>
+          <div class="field">
+            <label for="qContacto">Contacto (correo o teléfono)</label>
+            <input id="qContacto" type="text" maxlength="150" required placeholder="Ej: juan@mail.com" />
+          </div>
+        </div>
+        <div class="field" style="margin-top:14px;">
+          <label for="qMensaje">Mensaje</label>
+          <textarea id="qMensaje" required maxlength="1200" rows="4" style="resize:vertical;"></textarea>
+        </div>
+        <input id="qCodigo" type="hidden" />
+        <button class="btn btn-primary" type="submit" style="margin-top:12px;">Enviar pregunta</button>
+        <p id="questionMsg" class="msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <p id="emptyMsg" class="msg" style="display:none;">No hay imágenes de descripción registradas para este producto.</p>
+    </section>
+  </main>
+
+  <script type="module" src="frontend/producto.js"></script>
+</body>
+</html>
+

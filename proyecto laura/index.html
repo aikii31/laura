@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FERRETOCA | Catálogo Digital</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-row">
+      <div class="brand" aria-label="FERRETOCA">
+        <img class="brand-logo" src="IMG-20260712-WA0071.jpg" alt="Logo FERRETOCA" />
+        <h1>FERRETOCA</h1>
+      </div>
+
+      <a class="admin-link" href="admin.html" aria-label="Acceso Admin">
+        Acceso Admin
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Búsqueda y filtros">
+      <div class="search">
+        <input id="searchInput" type="search" placeholder="Buscar por nombre o código..." />
+        <button id="searchBtn" type="button" class="btn btn-primary">Buscar</button>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Filtrado por categoría">
+        <button class="chip" data-cat="Todos" type="button">Todos</button>
+        <button class="chip" data-cat="Motor" type="button">Motor</button>
+        <button class="chip" data-cat="Frenos" type="button">Frenos</button>
+        <button class="chip" data-cat="Transmisión" type="button">Transmisión</button>
+        <button class="chip" data-cat="Suspensión" type="button">Suspensión</button>
+      </div>
+    </section>
+
+    <section aria-label="Listado de productos">
+      <div id="cardsGrid" class="grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>Catálogo público simulado • FERRETOCA</small>
+    </div>
+  </footer>
+
+  <script type="module" src="frontend/app.js"></script>
+</body>
+</html>
+

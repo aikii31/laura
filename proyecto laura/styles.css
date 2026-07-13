@@ -1,0 +1,397 @@
+:root{
+  /* Paleta azul + grises fondo oscuro (coherente en todo el proyecto) */
+  --bg:#0b1220;
+  --panel:#0f172a;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+  --border:rgba(59,130,246,.22);
+  --shadow:0 18px 45px rgba(59,130,246,.10);
+
+  /* Azul principal */
+  --primary:#60a5fa;
+  --primary-2:#3b82f6;
+  --primary-soft:rgba(96,165,250,.18);
+  --blue:#60a5fa;
+  --blue-soft:rgba(96,165,250,.18);
+
+
+  --success:#34d399;
+  --danger:#f87171;
+
+
+  --radius:18px;
+}
+
+
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.container{
+  width:min(1100px, 92vw);
+  margin:0 auto;
+}
+
+.app-header{
+  background:linear-gradient(180deg, rgba(37,99,235,.10), transparent 60%);
+  padding:18px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.header-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-logo{
+  width:36px;
+  height:36px;
+  object-fit:contain;
+  border-radius:12px;
+  background:rgba(37,99,235,.12);
+  padding:6px;
+  box-shadow: 0 10px 22px rgba(61,58,255,.08);
+}
+
+/* (se mantiene por compatibilidad, por si alguna vista aún lo usa) */
+.brand-mark{
+  display:inline-flex;
+  width:36px;height:36px;
+  border-radius:12px;
+  align-items:center;justify-content:center;
+  background:rgba(37,99,235,.12);
+  color:var(--blue);
+  font-weight:800;
+}
+.brand h1{margin:0;font-size:1.25rem;letter-spacing:.3px;}
+
+.admin-link{
+  text-decoration:none;
+  color:var(--blue);
+  font-weight:650;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid rgba(37,99,235,.25);
+  background:rgba(37,99,235,.06);
+}
+
+.hero{padding:18px 0 10px;}
+.search{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.search input{
+  flex:1;
+  min-width:220px;
+  padding:12px 14px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+  outline:none;
+}
+
+
+
+.btn{
+  border:0;
+  cursor:pointer;
+  padding:11px 14px;
+  border-radius:14px;
+  font-weight:700;
+  letter-spacing:.2px;
+}
+.btn-primary{
+  background:linear-gradient(180deg, var(--primary-2), var(--primary));
+  color:#fff;
+  box-shadow:0 14px 28px rgba(249,115,22,.26);
+  position:relative;
+}
+
+.btn-primary::after{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:14px;
+  background: radial-gradient(600px circle at 20% 10%, rgba(255,255,255,.45), transparent 40%);
+  opacity:.55;
+  pointer-events:none;
+}
+
+.btn-primary:active{
+  transform: translateY(1px);
+}
+
+.btn-ghost{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--text);
+}
+
+.filters{
+  margin-top:14px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.chip{
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.92);
+  padding:10px 12px;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:750;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+
+.chip:hover{
+  transform: translateY(-1px);
+  border-color: rgba(79,70,229,.45);
+  box-shadow: 0 10px 28px rgba(79,70,229,.14);
+}
+
+
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap:16px;
+  padding:14px 0 26px;
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow: var(--shadow);
+  display:flex;
+  flex-direction:column;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  text-decoration:none;
+  color:inherit;
+}
+
+.card-link{display:flex;}
+
+
+.card:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 24px 60px rgba(61,58,255,.16);
+  border-color: rgba(79,70,229,.45);
+}
+
+
+
+.card-media{
+  height:170px;
+  background:linear-gradient(135deg, rgba(79,70,229,.18), rgba(124,58,237,.16));
+  position:relative;
+}
+
+.card-media img{
+  width:100%; height:100%;
+  object-fit:cover;
+  display:block;
+  transform: scale(1.02);
+  transition: transform .25s ease;
+}
+
+.card:hover .card-media img{
+  transform: scale(1.08);
+}
+
+
+.avail{
+  position:absolute;
+  top:12px; left:12px;
+  background:rgba(34,197,94,.14);
+  color:var(--success);
+  border:1px solid rgba(34,197,94,.25);
+  padding:6px 10px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:.8rem;
+}
+
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;}
+.card-cat{font-weight:900;color:var(--muted);letter-spacing:.7px;font-size:.78rem;}
+.card-name{font-weight:800;line-height:1.25;}
+.card-code{color:var(--muted);font-weight:650;}
+
+.price{
+  font-weight:900;
+  color:var(--primary);
+  font-size:1.15rem;
+}
+
+.footer{padding:18px 0 30px;border-top:1px solid var(--border); margin-top:22px;}
+
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow: var(--shadow);
+  padding:18px;
+  margin:16px 0;
+}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.divider{border:0;border-top:1px solid var(--border);margin:14px 0;}
+
+.form{margin-top:10px;}
+.form-grid{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap:14px;
+}
+@media (max-width: 720px){
+  .form-grid{grid-template-columns:1fr;}
+}
+
+/* Producto: vista con galería */
+.detail-grid{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:18px;
+}
+
+@media (min-width: 900px){
+  .detail-grid{grid-template-columns: 1fr 1.2fr;}
+}
+
+.detail-title{
+  margin:0 0 10px;
+  font-size:1rem;
+  font-weight:900;
+  color:var(--muted);
+}
+
+.cover-wrap{
+  width:100%;
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background: #fff;
+}
+
+.cover-wrap img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+  display:block;
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap:12px;
+}
+
+.gallery-item{
+  margin:0;
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  background:#fff;
+  box-shadow: 0 12px 28px rgba(2,6,23,.06);
+}
+
+.gallery-item img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  display:block;
+}
+
+
+/* Accesibilidad: respeta preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; animation:none !important;}
+}
+
+.field{display:flex;flex-direction:column;gap:7px;}
+label{font-weight:700;color:var(--muted);font-size:.92rem;}
+input, select{
+  padding:11px 12px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+  outline:none;
+}
+.help{color:var(--muted);font-size:.82rem;}
+
+
+.msg{margin:10px 0 0;color:var(--muted);font-weight:650;}
+
+.table{width:100%;border-collapse:collapse;}
+.table th,.table td{padding:12px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;}
+.table th{color:var(--muted);font-size:.9rem;}
+
+.small-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.small-btn{
+  padding:9px 10px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:#fff;
+  cursor:pointer;
+  font-weight:750;
+}
+.small-btn.primary{border-color:rgba(96,165,250,.35);color:var(--primary);}
+
+
+
+.small-btn.danger{border-color:rgba(239,68,68,.35);color:var(--danger);}
+
+/* Mensajes (apartado con cliente + precios) */
+.msg-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:10px 12px;
+  box-shadow: 0 10px 26px rgba(79,70,229,.06);
+}
+
+.msg-card-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 10px;
+  margin-bottom:8px;
+}
+
+.msg-pill{
+  font-weight:850;
+  color:var(--muted);
+  font-size:.82rem;
+  background:rgba(37,99,235,.08);
+  border:1px solid rgba(37,99,235,.18);
+  padding:6px 10px;
+  border-radius:999px;
+}
+
+.msg-price{
+  font-weight:950;
+}
+
+/* Paleta azul + grises */
+.msg-price-sale{color:var(--blue);} /* precio de venta */
+.msg-price-buy{color:var(--muted);} /* precio de compra (gris) */
+
+.msg-line{
+  color:var(--text);
+  font-weight:650;
+}
+
+
+
